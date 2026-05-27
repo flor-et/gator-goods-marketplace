@@ -1,0 +1,16 @@
+[Unit]
+Description=CSC648 team 1 WSGI server using gunicorn
+After=network.target
+
+[Service]
+User=student
+Group=www-data
+UMask=0007
+WorkingDirectory=/home/student/csc648-server
+Environment="PYTHONPATH=PYTHONPATH:/home/student/csc648-server"
+Environment="DATABASE_URL=mysql+mysqldb://teamadmin:closet1wallflower2topography3!@localhost/teamdb"
+ExecStart=/bin/bash -c 'mkdir /tmp/team-server; /home/student/csc648-server/venv/bin/gunicorn -w 1 --reload --bind unix:/tmp/team-server/ipc.sock wsgi:app'
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

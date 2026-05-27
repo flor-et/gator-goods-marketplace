@@ -1,0 +1,10 @@
+# python venv folder
+application/venv/
+__pycache__/
+application/csc648-server
+application/application
+application/scripts/install-evan.sh
+application/scripts/wsgi-server-evan.service
+application/scripts/nginx/nginx-evan.conf
+protected/
+application/gatorgoods.db

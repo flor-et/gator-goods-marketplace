@@ -1,0 +1,18 @@
+[Unit]
+Description=CSC648 team 1 WSGI server using gunicorn
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+UMask=0007
+WorkingDirectory=/home/ubuntu/repo/application
+Environment="PYTHONPATH=/home/ubuntu/repo/application"
+Environment="DATABASE_URL=mysql+mysqldb://teamadmin:closet1wallflower2topography3!@localhost/teamdb"
+Environment="GATORGOODS_SECRET_KEY=BWhmc03UJK1gnmT+LIABfGGWBueCCsfNg4WFkwY3X++oTDoYAo1R8qw6+o1uVsiKDjd7J6QcqoesLbwrQ/LZjw=="
+ExecStart=/bin/bash -c 'mkdir /tmp/team-server; /home/ubuntu/repo/application/venv/bin/gunicorn --workers 2 --threads 2 --bind unix:/tmp/team-server/ipc.sock wsgi:app --timeout 60'
+Restart=always
+RuntimeMaxSec=1d
+
+[Install]
+WantedBy=multi-user.target
