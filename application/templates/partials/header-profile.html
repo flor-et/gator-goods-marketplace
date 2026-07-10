@@ -1,8 +1,11 @@
+<!-- header -->
 <header>
     <a href="index.html"><img src="static/images/GatorTagLogo.png" class="headerLogo"></a>
     <img src="{{ current_user.profile_image_path or 'static/images/profile-placeholder.png' }}" id="profile-button">
 </header>
 {% include 'partials/demo-banner.html' %}
+
+<!-- profile dropdown menu -->
 <section id="profile-menu" class="column">
     <a class="dropdown-item" href="dashboard.html">Dashboard</a>
     <a class="dropdown-item" href="inbox.html">Inbox</a>
@@ -10,8 +13,9 @@
     <a class="dropdown-item" href="search.html">Search</a>
     <a class="dropdown-item" onclick="openModal('logout-modal')">Log Out</a>
 </section>
+
+<!-- profile dropdown script -->
 <script>
-    
     document.addEventListener("DOMContentLoaded", function() {
         var menu = document.getElementById("profile-menu");
         var button = document.getElementById("profile-button");
@@ -48,6 +52,7 @@
 
 </script>
 
+<!-- logout popup -->
 <div id="logout-modal" class="modal">
   <div class="modal-box small-modal">
     <button class="close-btn" type="button" onclick="closeModal('logout-modal')">×</button>

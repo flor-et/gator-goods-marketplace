@@ -6,12 +6,28 @@
 
     /* TODO: implement different themes */
     /* Colors */
-    --primary-1: #6D0387;
+    /* --primary-1: #6D0387;
     --primary-2: #A35FB3;
     --primary-3: #E4CAE9;
     --secondary-1: #EBB021;
     --secondary-2: #F3CF74;
     --secondary-3: #FCEFC7;
+    --gray-1:  #4A4A4A;
+    --gray-2: #808080;
+    --gray-3: #D8D8D8; */
+
+    --primary-1: #1E0436;
+    --primary-2: #6A3B91;
+    --primary-3: #C8C1D0;
+    /*  */
+    --secondary-1: #715a03;
+    --secondary-2: #A28B31;
+    --secondary-3: #F1D35F;
+    /*  */
+    --terciary-1: #1c472e;
+    --terciary-2: #44845e;
+    --terciary-3: #b3eccb;
+    /*  */
     --gray-1:  #4A4A4A;
     --gray-2: #808080;
     --gray-3: #D8D8D8;
@@ -25,8 +41,38 @@
 
 /* ----- global styles ----- */
 
+.row{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+}
+
+/* desktop view */
+@media(min-aspect-ratio: 1/1){
+    .flex-conditional {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+/* mobile view */
+@media(max-aspect-ratio: 1/1){
+    .flex-conditional {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
 .circle {
-    border-radius: var(--circle);
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 50%;
 }
 
 a { 
@@ -90,22 +136,12 @@ main {
     min-height: calc(100vh - var(--header-height));
 }
 
-/* make sure logo + header fit in header */
+/* ----- header styles ----- */
+
 .headerLogo, #headerProfile {
     object-fit: contain;
     height: calc(var(--header-height) * 0.8);
     margin: 0 1vw;
-}
-
-.row{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-}
-
-.column {
-    display: flex;
-    flex-direction: column;
 }
 
 .header-buttons {
@@ -126,7 +162,7 @@ main {
 #demo-banner {
   width: 100vw;
   height: calc(var(--header-height) / 3);
-  background-color: #A35FB3;
+  background-color: var(--secondary-3);
   overflow: hidden;
   white-space: nowrap;
   display: flex;
@@ -198,8 +234,6 @@ header, #demo-banner {
 .show-modal {
     display: flex;
 }
-
-
 
 .modal-box {
     position: relative;
