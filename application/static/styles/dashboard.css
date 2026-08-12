@@ -62,10 +62,18 @@ section {
     display: grid;
     gap: 1em;
     align-items: start;
-    background-color: var(--secondary-1);
+    background-color: var(--secondary-2);
     width: 30vw;
     margin-top: 1rem;
 
+}
+
+.review, .listing {
+    width: 100%;
+    border-radius: var(--corner);
+    padding: 0.7em;
+    margin-right: 1em;
+    background-color: var(--gray-3);
 }
 
 #profile-section{
@@ -99,14 +107,7 @@ section {
 
 }
 
-.review, .listing {
-    width: 100%;
-    /* border: var(--secondary-1) solid 2px; */
-    border-radius: var(--corner);
-    padding: 0.7em;
-    margin-right: 1em;
-    background-color: var(--secondary-3);
-}
+
 
 .listing {
     align-items: center;
@@ -289,13 +290,7 @@ section {
     min-height: 520px;
 }
 
-.upload-left {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-right: 4px solid var(--gray-1);
-    background-color: var(--secondary-2);
-}
+
 
 .upload-box {
     width: 280px;
@@ -334,11 +329,19 @@ section {
 }
 
 .upload-right {
-    background-color: var(--secondary-3);
+    background-color: var(--gray-3);
     padding: 2rem;
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+}
+
+.upload-left {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 4px solid var(--gray-1);
+    background-color: var(--secondary-3);
 }
 
 .form-row {
