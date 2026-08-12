@@ -197,11 +197,12 @@ header, #demo-banner {
 #profile-menu{
     z-index: 15;
     width: 15vw;
-    background-color: var(--gray-2);
+    background-color: var(--secondary-3);
     position: fixed;
     right: 5rem;
     top: calc(var(--header-height)*0.8);
     justify-content: space-around;
+    border-radius: var(--corner);
     
 }
 
@@ -214,11 +215,21 @@ header, #demo-banner {
 
 .dropdown-item{
     padding: 0.5rem;
-    padding-right: 3rem;
+    padding-right: 6rem;
 }
 
 .dropdown-item:hover {
     background-color: var(--secondary-2);
+}
+
+#top-dropdown {
+    padding-top: 0.5rem;
+    border-radius: var(--corner) var(--corner) 0 0;
+}
+
+#bottom-dropdown{
+    padding-bottom: 0.5rem;
+    border-radius: 0 0 var(--corner) var(--corner);
 }
 
 .modal {
