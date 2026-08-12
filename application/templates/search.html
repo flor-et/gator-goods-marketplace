@@ -208,37 +208,7 @@
                     {% if current_user %}
                     <div class="listing-modal-actions">
                         <div class="quick-message-box">
-                            <!--<form method="post" action="/message">
-                                <input
-                                    type="text"
-                                    id="quick-message-input"
-                                    class="quick-message-input"
-                                    name="message"
-                                    value="darkness"
-                                >
-                
-                                <button type="submit" id="quick-message-send" class="message-seller-btn">
-                                    Send
-                                </button>
-                            </form>-->
                         </div>
-<!--                        <div class="quick-message-box">
-                            <input
-                                type="text"
-                                id="quick-message-input"
-                                value="this route active"
-                                class="quick-message-input"
-                            >
-                        
-                            <a
-                                href="inbox.html"
-                                id="quick-message-send"
-                                class="message-seller-btn"
-                            >
-                                Send
-                            </a>
-                        </div>
--->
                         <button
                             type="button"
                             class="bookmark-btn"
@@ -250,8 +220,6 @@
             </div>
         </div>
     </div>
-
-    {% include 'partials/footer-meet-the-team.html' %}
 
     <script>
     let currentSeller = "";
@@ -394,14 +362,6 @@
                 </form>
             `);
         }
-
-        /*
-        $(".bookmark-btn").on("click", () => {
-            // NOTE: we could toggle the heart-being-filled-in and then check the "success" field of the
-            // JSON returned by this toggle-bookmark endpoint to un-fill-it-in if the request to toggle
-            // bookmark failed
-            fetch(`/toggle-bookmark/${listingID}`, { method: "POST" }).catch(() => {});
-        });
         */
         {% endif %}
 
@@ -418,21 +378,6 @@
             $("#listing-modal").removeClass("show");
         }
     });
-
-    //$(document).on("click", "#quick-message-send", function (event) {
-    //    event.preventDefault();
-
-    //    let message = $("#quick-message-input").val();
-    //    let messageKey = "messaged_" + currentSeller + "_" + currentListingTitle;
-
-    //    localStorage.setItem(messageKey, message);
-
-    //    window.location.href =
-    //        "inbox.html?conversation_id=99&seller=" +
-    //        encodeURIComponent(currentSeller) +
-    //        "&message=" +
-    //        encodeURIComponent(message);
-    //});
 </script>
 
 </body>

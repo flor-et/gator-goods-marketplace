@@ -11,12 +11,12 @@ sudo apt install git \
 	nginx \
 	python3 \
 	python-is-python3 \
-	python3.12-venv
+	python3-venv
 
-python3.12 -m venv venv
+python3 -m venv venv
 source venv/bin/activate
 
-python3.12 -m pip install -r scripts/requirements.txt
+python3 -m pip install -r scripts/requirements.txt
 
 deactivate
 

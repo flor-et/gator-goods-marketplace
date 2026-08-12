@@ -12,17 +12,19 @@
     border-bottom: 4px solid var(--gray-1);
     background-color: var(--primary-3);
 
-    position: sticky;
+    position: fixed;
     top: var(--header-height);
     height: calc(100vh - var(--header-height));
     align-self: flex-start;
+    z-index: 7;
 }
 
 .filters-title {
     text-align: center;
     font-size: 2rem;
     font-weight: bold;
-    padding: 12px 0;
+    padding-top: 32px;
+    padding-bottom: 12px;
     border-bottom: 4px solid var(--gray-1);
 }
 
@@ -94,7 +96,7 @@
     position: sticky;
     top: var(--header-height);
     z-index: 5;
-    background-color: #dddddd;
+    background: linear-gradient(#dddddd 75%, rgba(0,0,0,0));
     padding: 20px 0;
 }
 
@@ -219,7 +221,6 @@
     }
 
     #filters-container {
-        position: static;
         width: 100%;
         min-width: 0;
         height: auto;
