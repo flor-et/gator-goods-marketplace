@@ -6,16 +6,6 @@
 
     /* TODO: implement different themes */
     /* Colors */
-    /* --primary-1: #6D0387;
-    --primary-2: #A35FB3;
-    --primary-3: #E4CAE9;
-    --secondary-1: #EBB021;
-    --secondary-2: #F3CF74;
-    --secondary-3: #FCEFC7;
-    --gray-1:  #4A4A4A;
-    --gray-2: #808080;
-    --gray-3: #D8D8D8; */
-
     --primary-1: #49008d;
     --primary-2: #8858b2;
     --primary-3: #E4DAF2;
@@ -24,9 +14,9 @@
     --secondary-2: #d2a840;
     --secondary-3: #ffe082;
     /*  */
-    --terciary-1: #1c472e;
-    --terciary-2: #44845e;
-    --terciary-3: #b3eccb;
+    --terciary-1: #045023;
+    --terciary-2: #4e8d67;
+    --terciary-3: #a8ceb8;
     /*  */
     --gray-1:  #4A4A4A;
     --gray-2: #808080;
@@ -336,6 +326,7 @@ header, #demo-banner {
 .no-btn:hover {
     box-shadow: 0 0 16px rgba(214, 40, 40, 0.75);
 }
+
 
 /* THIS FILE IS FOR STYLES SHARED ACROSS MULTIPLE PAGES!! */
 /* DO NOT EDIT IF CODE IS FOR ONE PAGE ONLY */

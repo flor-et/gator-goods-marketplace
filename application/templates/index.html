@@ -17,144 +17,20 @@
         {% include 'partials/header.html' %}
 
         <main>
-            <div class="flex-conditional">
+            <section class="flex-conditional" id="welcome-container">
                 <!-- site welcome text -->
-                <section id="welcome-container">
-                    <div class="column" id="intro-text">
-                        <h1>GatorGoods</h1>
-                        <h2>
-                            Welcome to a market you can trust.
-                            Buy, sell or trade, do it all safely
-                            with your fellow gators.
-                        </h2>
-                    </div>
-                </section>
-
-                <!-- mini auth -->
-            <div id="home-auth-card" class="column">
-
-                <!-- left eye -->
-                <div class="home-gator-eye home-login-eye">
-                    <button
-                        id="show-login-form"
-                        class="home-gator-eye-button"
-                    >
-                        Log In
-                    </button>
+                <div class="column" id="intro-text">
+                    <h1>GatorGoods</h1>
+                    <h2>
+                        Welcome to a market you can trust.
+                        Buy, sell or trade, do it all safely
+                        with your fellow gators.
+                    </h2>
                 </div>
 
-                <!-- right eye -->
-                <div class="home-gator-eye home-signup-eye">
-                    <button
-                        id="show-signup-form"
-                        class="home-gator-eye-button"
-                    >
-                        Sign Up
-                    </button>
-                </div>
-
-                <!-- form container -->
-                <div id="form-container"></div>
-
-                <!-- swap between login and signup forms -->
-                <script>
-                    // login form
-                    let login = `
-                        <form class="home-auth-form home-login-form" method="post" action="/login">
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                placeholder="Email"
-                                required
-                            >
-
-                            <input
-                                type="password"
-                                id="password"
-                                name="password"
-                                placeholder="Password"
-                                required
-                            >
-
-                            <a href="#" id="home-forgot-password-link">
-                                Forgot Password?
-                            </a>
-
-                            <button type="submit" class="home-submit-btn">
-                                Log In
-                            </button>
-                        </form>
-                    `;
-
-                    // signup form
-                    let signup = `
-                        <form class="home-auth-form home-signup-form" method="post" action="/signup">
-                            <input
-                                type="email"
-                                id="signup-email"
-                                name="email"
-                                placeholder="Email"
-                                required
-                            >
-
-                            <input
-                                type="text"
-                                id="signup-display-name"
-                                name="display_name"
-                                placeholder="Display Name"
-                                required
-                            >
-
-                            <input
-                                type="password"
-                                id="signup-password"
-                                name="password"
-                                placeholder="Password"
-                                required
-                            >
-
-                            <input
-                                type="password"
-                                id="signup-confirm-password"
-                                name="confirm_password"
-                                placeholder="Confirm Password"
-                                required
-                            >
-
-                            <button type="submit" class="home-submit-btn">
-                                Sign Up
-                            </button>
-                        </form>
-                    `;
-
-                    // switch to login form
-                    function switchToLogin() {
-                        $("#show-login-form").addClass("active-tab");
-                        $("#show-signup-form").removeClass("active-tab");
-
-                        $("#form-container").html(login);
-                    }
-
-                    // switch to signup form
-                    function switchToSignup() {
-                        $("#show-signup-form").addClass("active-tab");
-                        $("#show-login-form").removeClass("active-tab");
-
-                        $("#form-container").html(signup);
-                    }
-
-                    // button listeners
-                    $("#show-login-form").click(switchToLogin);
-                    $("#show-signup-form").click(switchToSignup);
-
-                    // default form
-                    $(document).ready(function () {
-                        switchToLogin();
-                    });
-                </script>
-            </div>
-            </div>
+                <!-- auth -->
+                {% include 'partials/login-form.html' %}
+            </section>
 
             <!-- search bar -->
                 <section id="search-container">

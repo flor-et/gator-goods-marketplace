@@ -1,0 +1,263 @@
+<div id="home-auth-card" class="column">
+    <!-- left eye -->
+    <div class="home-gator-eye home-login-eye">
+        <button
+            id="show-login-form"
+            class="home-gator-eye-button"
+        >
+            Log In
+        </button>
+    </div>
+
+    <!-- right eye -->
+    <div class="home-gator-eye home-signup-eye">
+        <button
+            id="show-signup-form"
+            class="home-gator-eye-button"
+        >
+            Sign Up
+        </button>
+    </div>
+
+    <!-- form container -->
+    <div id="form-container"></div>
+
+    <!-- swap between login and signup forms -->
+    <script>
+        // login form
+        let login = `
+            <form class="home-auth-form home-login-form" method="post" action="/login">
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Password"
+                    required
+                >
+
+                <a href="#" id="home-forgot-password-link">
+                    Forgot Password?
+                </a>
+
+                <button type="submit" class="home-submit-btn">
+                    Log In
+                </button>
+            </form>
+        `;
+
+        // signup form
+        let signup = `
+            <form class="home-auth-form home-signup-form" method="post" action="/signup">
+                <input
+                    type="email"
+                    id="signup-email"
+                    name="email"
+                    placeholder="Email"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="signup-display-name"
+                    name="display_name"
+                    placeholder="Display Name"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="signup-password"
+                    name="password"
+                    placeholder="Password"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="signup-confirm-password"
+                    name="confirm_password"
+                    placeholder="Confirm Password"
+                    required
+                >
+
+                <button type="submit" class="home-submit-btn">
+                    Sign Up
+                </button>
+            </form>
+        `;
+
+        // switch to login form
+        function switchToLogin() {
+            $("#show-login-form").addClass("active-tab");
+            $("#show-signup-form").removeClass("active-tab");
+
+            $("#form-container").html(login);
+        }
+
+        // switch to signup form
+        function switchToSignup() {
+            $("#show-signup-form").addClass("active-tab");
+            $("#show-login-form").removeClass("active-tab");
+
+            $("#form-container").html(signup);
+        }
+
+        // button listeners
+        $("#show-login-form").click(switchToLogin);
+        $("#show-signup-form").click(switchToSignup);
+
+        // default form
+        $(document).ready(function () {
+            switchToLogin();
+        });
+    </script>
+
+    <style>
+        /* scaled down gator auth form for home page */
+        #home-auth-card {
+            width: 360px;
+            height: 390px;
+            border-radius: 32px;
+            position: relative;
+            padding: 105px 30px 62px 30px;
+            box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.16);
+            background-color: var(--terciary-1);
+        }
+
+        /* gator eye tabs */
+        .home-gator-eye {
+            position: absolute;
+            top: -42px;
+            width: 120px;
+            height: 80px;
+            background-color: var(--terciary-1);
+            border-radius: 40px 40px 0 0;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 15px;
+            z-index: 5;
+        }
+
+        #home-auth-card {
+            margin-top: 5rem;
+        }
+
+        .home-login-eye {
+            left: 38px;
+        }
+
+        .home-signup-eye {
+            right: 38px;
+        }
+
+        .home-gator-eye-button {
+            width: 80px;
+            height: 35px;
+            margin-top: 0.5rem;
+            background-color: rgb(240, 234, 162);
+            color: rgba(0,0,0, 0.5);
+            border: 0;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Inika, Georgia, "Times New Roman", serif;
+            font-size: 1.05rem;
+            text-decoration: none;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .home-gator-eye-button:hover{
+            background-color: rgb(184, 177, 100);
+        }
+
+        .home-gator-eye-button.active-tab {
+            box-shadow: 0 0 0 3px #6d038738;
+        }
+
+        /* form */
+        .home-auth-form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .home-login-form {
+            gap: 18px;
+            padding-top: 18px;
+        }
+
+        .home-signup-form {
+            gap: 11px;
+            padding-top: 0;
+        }
+
+        .home-auth-form input {
+            width: 100%;
+            height: 35px;
+            border: 2px solid #232C24;
+            border-radius: 999px;
+            background-color: #fbfac3;
+            padding: 0 16px;
+            color: black;
+            font-size: 0.82rem;
+            outline: none;
+            font-family: Arial, sans-serif;
+        }
+
+        .home-auth-form input::placeholder {
+            color: rgba(0, 0, 0, 0.55);
+            font-style: italic;
+        }
+
+        .home-auth-form input:focus {
+            border-color: var(--primary-1);
+            box-shadow: 0 0 0 3px #6d038738;
+        }
+
+        #home-forgot-password-link {
+            color: white;
+            font-size: 0.8rem;
+            font-style: italic;
+            text-decoration: none;
+            margin-top: 4px;
+        }
+
+        #home-forgot-password-link:hover {
+            text-decoration: underline;
+        }
+
+        .home-submit-btn {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            min-width: 82px;
+            height: 31px;
+            padding: 0 16px;
+            background-color: var(--terciary-2);
+            color: white;
+            border: none;
+            border-radius: 999px;
+            font-family: Inika, Georgia, "Times New Roman", serif;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .home-submit-btn:hover {
+            background-color: var(--terciary-3);
+        }
+    </style>
+
+</div>

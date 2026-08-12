@@ -1,13 +1,14 @@
-
-
 /* welcome area */
 #welcome-container {
     min-height: 500px;
-    padding: 5rem 7vw 3rem 7vw;
-    display: grid;
-    grid-template-columns: 470px 1fr 340px;
+    width: 70vw;
+    justify-content: space-around;
     align-items: center;
     gap: 4rem;
+    left: 0;
+    right: 0;
+    margin: auto;
+    margin-bottom: 7rem;
 }
 
 /* intro text */
@@ -26,140 +27,6 @@
     font-size: 1.6rem;
     line-height: 1.35;
     opacity: 0.5;
-}
-
-/* scaled down gator auth form for home page */
-#home-auth-card {
-    --gator-green: var(--terciary-1);
-    --input-green-gray: var(--terciary-2);
-    --dark-green: var(--terciary-2);
-
-    width: 360px;
-    height: 390px;
-    background-color: var(--gator-green);
-    border-radius: 32px;
-    position: relative;
-    padding: 105px 30px 62px 30px;
-    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.16);
-}
-
-/* gator eye tabs */
-.home-gator-eye {
-    position: absolute;
-    top: -42px;
-    width: 108px;
-    height: 78px;
-    background-color: var(--gator-green);
-    border-radius: 78px 78px 24px 24px;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding-top: 15px;
-    z-index: 5;
-}
-
-.home-login-eye {
-    left: 38px;
-}
-
-.home-signup-eye {
-    right: 38px;
-}
-
-.home-gator-eye-button {
-    width: 76px;
-    height: 49px;
-    background-color: white;
-    color: #0A0A0A;
-    border: 2px solid #232C24;
-    border-radius: 999px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: Inika, Georgia, "Times New Roman", serif;
-    font-size: 1.05rem;
-    text-decoration: none;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.home-gator-eye-button:hover,
-.home-gator-eye-button.active-tab {
-    box-shadow: 0 0 0 3px #6d038738;
-}
-
-/* form */
-.home-auth-form {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.home-login-form {
-    gap: 18px;
-    padding-top: 18px;
-}
-
-.home-signup-form {
-    gap: 11px;
-    padding-top: 0;
-}
-
-.home-auth-form input {
-    width: 100%;
-    height: 35px;
-    border: 2px solid #232C24;
-    border-radius: 999px;
-    background-color: #fbfac3;
-    padding: 0 16px;
-    color: black;
-    font-size: 0.82rem;
-    outline: none;
-    font-family: Arial, sans-serif;
-}
-
-.home-auth-form input::placeholder {
-    color: rgba(0, 0, 0, 0.55);
-    font-style: italic;
-}
-
-.home-auth-form input:focus {
-    border-color: var(--primary-1);
-    box-shadow: 0 0 0 3px #6d038738;
-}
-
-#home-forgot-password-link {
-    color: white;
-    font-size: 0.8rem;
-    font-style: italic;
-    text-decoration: none;
-    margin-top: 4px;
-}
-
-#home-forgot-password-link:hover {
-    text-decoration: underline;
-}
-
-.home-submit-btn {
-    position: absolute;
-    bottom: 32px;
-    left: 50%;
-    transform: translateX(-50%);
-    min-width: 82px;
-    height: 31px;
-    padding: 0 16px;
-    background-color: var(--dark-green);
-    color: white;
-    border: none;
-    border-radius: 999px;
-    font-family: Inika, Georgia, "Times New Roman", serif;
-    font-size: 1rem;
-    cursor: pointer;
-}
-
-.home-submit-btn:hover {
-    background-color: #121812;
 }
 
 /* search + categories */
@@ -221,39 +88,4 @@
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
-}
-
-/* smaller screens */
-@media (max-width: 1100px) {
-    #welcome-container {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        padding: 5rem 1.5rem 3rem 1.5rem;
-    }
-
-    #intro-text {
-        max-width: 90%;
-    }
-
-    #search-container {
-        width: 90%;
-    }
-
-    .search-input-wrapper {
-        width: 80%;
-    }
-}
-
-@media (max-width: 900px) {
-    #search-container h1 {
-        font-size: 2.2rem;
-    }
-
-    #intro-text h1 {
-        font-size: 2.4rem;
-    }
-
-    #intro-text h2 {
-        font-size: 1.25rem;
-    }
 }
