@@ -1,0 +1,43 @@
+<style>
+    /* ----- header styles ----- */
+    .headerLogo, #headerProfile {
+        object-fit: contain;
+        height: calc(var(--header-height) * 0.8);
+        margin: 0 1vw;
+    }
+
+    .header-buttons {
+        display: flex;
+        gap: 18px;
+    }
+
+    .header-btn {
+        padding: 12px 24px;
+        border: 3px solid var(--gray-1);
+        border-radius: 999px;
+        background-color: white;
+        font-size: 1.2rem;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    header {
+        position: sticky;
+        top: 0;
+        /* Colors */
+        background-color: var(--primary-1);
+
+        /* Size */
+        height: var(--header-height);
+        width: 100%;
+        padding: 1em;
+
+        /* Placement */
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1;
+        left:0;
+    }
+</style>

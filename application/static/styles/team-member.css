@@ -28,7 +28,7 @@
   width: 220px;
   height: 220px;
   object-fit: cover;
-  border-radius: 50%;
+  border-radius: var(--corner);
 }
 
 /* Right side content */

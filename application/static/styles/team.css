@@ -41,6 +41,7 @@ h2 {
     border-radius: var(--corner);
     margin: 0;
     margin-bottom: 5%;
+    padding-top: 0.7rem;
 
     color: rgba(0,0,0,0.5);
 }
@@ -57,7 +58,11 @@ h2 {
     object-fit: cover;
 }
 
-.team-member-name, .team-member-role, .team-member-photo {
+.team-member-role {
+    margin-bottom: 0.7rem;
+}
+
+.team-member-photo {
     margin: 5%;
 }
 

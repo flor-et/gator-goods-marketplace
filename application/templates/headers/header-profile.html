@@ -3,7 +3,8 @@
     <a href="index.html"><img src="static/images/GatorTagLogo.png" class="headerLogo"></a>
     <img src="{{ current_user.profile_image_path or 'static/images/profile-placeholder.png' }}" id="profile-button">
 </header>
-{% include 'partials/demo-banner.html' %}
+{% include 'headers/demo-banner.html' %}
+{% include 'style/headers.html'%}
 
 <!-- profile dropdown menu -->
 <section id="profile-menu" class="column">
@@ -64,3 +65,43 @@
     </div>
   </div>
 </div>
+
+<style>
+    #profile-menu{
+        z-index: 15;
+        width: 15vw;
+        background-color: var(--secondary-3);
+        position: fixed;
+        right: 5rem;
+        top: calc(var(--header-height)*0.8);
+        justify-content: space-around;
+        border-radius: var(--corner);
+        border: var(--secondary-2) 2px solid;
+    }
+
+    #profile-button {
+        width: calc(var(--header-height) * 0.8);
+        height: calc(var(--header-height) * 0.8);
+        object-fit: cover;
+        border-radius: 999px;
+    }
+
+    .dropdown-item{
+        padding: 0.5rem;
+        padding-right: 6rem;
+    }
+
+    .dropdown-item:hover {
+        background-color: var(--secondary-2);
+    }
+
+    #top-dropdown {
+        padding-top: 0.5rem;
+        border-radius: var(--corner) var(--corner) 0 0;
+    }
+
+    #bottom-dropdown{
+        padding-bottom: 0.5rem;
+        border-radius: 0 0 var(--corner) var(--corner);
+    }
+</style>

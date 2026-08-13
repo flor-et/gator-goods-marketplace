@@ -1,0 +1,6 @@
+<!-- TODO: if user.logged_in -->
+{% if(logged_in)%}
+    {% include 'headers/header-profile.html' %}
+{% else %}
+    {% include 'headers/header-buttons.html' %}
+{% endif %}

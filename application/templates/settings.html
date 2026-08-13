@@ -11,18 +11,7 @@
     <link rel="stylesheet" href="../static/styles/settings.css">
 </head>
 <body>
-    <header>
-        <a href="index.html">
-            <img src="../static/images/GatorTagLogo.png" id="headerLogo" alt="Logo">
-        </a>
-
-        <a href="profile.html">
-            <img src="{{ current_user.profile_image_path or '../static/images/profile-placeholder.png' }}"
-                 id="headerProfile"
-                 class="circle"
-                 alt="Profile">
-        </a>
-    </header>
+    {% include 'headers/header.html' %}
 
     <main id="settings-page">
         <a href="dashboard.html" id="dashboard-btn">Return to Dashboard</a>
@@ -134,19 +123,6 @@
             </div>
         </div>
     </div>
-
-    <footer>
-        <div>
-            <a href="index.html" class="row">
-                <img src="../static/images/GatorTagLogo.png" id="headerLogo" alt="Logo">
-                <h2 class="whiteText">GatorGoods</h2>
-            </a>
-        </div>
-
-        <h2 class="whiteText">
-            <a href="team.html">Meet the Team</a>
-        </h2>
-    </footer>
 
     <script>
         function openModal(id) {

@@ -220,9 +220,9 @@ footer img#headerLogo {
     top: 1.2rem;
     left: 1.2rem;
     bottom: auto;
-    z-index: 5;
-    padding: 0.95rem 1.5rem;
-    font-size: 1.1rem;
+    z-index: 0;
+    padding: 0.65rem 0.75rem;
+    font-size: .75rem;
 }
 
 /* popups */

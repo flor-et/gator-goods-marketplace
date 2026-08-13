@@ -15,26 +15,37 @@
         <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> <!-- jquery library api -->
     </head>
     <body>
-        {% include 'partials/header-search-chat.html' %}
+        {% include 'headers/header-search-chat.html' %}
 
         <main class="column">
 
             <section id="profile-section" class="row">
-                <!-- TODO: load user information -->
+                <!-- user pfp -->
                 <img src="{{ user.profile_image_path or 'static/images/profile-placeholder.png' }}" id="user-profile-img" class="circle">
+                
+                <!-- user info-->
                 <div id="user-info" class="column">
+                    <!-- display name -->
                     <h1 id="user-display-name"><a href="profile.html?id={{ user.id }}">{{ display_name }}</a></h1>
+
+                    <!-- pronouns -->
                     <h2 id="user-pronouns">{{ user.pronouns }}</h2>
+
+                    <!-- user ratings -->
                     <div class="stars-container" class="row">
-		         {% for _ in range(user.rating|int) %}
-		         <img src = "static/images/full-star.png" class="rating-star">
-		         {% endfor %}
-		         {% for _ in range(5 - user.rating|int) %}
-		         <img src = "static/images/empty-star.png" class="rating-star">
-		         {% endfor %}
+                    {% for _ in range(user.rating|int) %}
+                        <img src = "static/images/full-star.png" class="rating-star">
+                    {% endfor %}
+                    {% for _ in range(5 - user.rating|int) %}
+                        <img src = "static/images/empty-star.png" class="rating-star">
+                    {% endfor %}
                     </div>
                 </div>
+
+                <!-- bio -->
                 <p id="user-bio">{% if bio %}{{ bio[:384] }}{% endif %}</p>
+
+                <!-- user -->
                 <div id="settings-buttons-container" class="column">
                     <img src="static/images/settings-icon.png" id="settings-button" class="profile-section-button" onclick="window.location.href='settings.html'">
                     {% if user.is_moderator %}
@@ -103,7 +114,9 @@
                     </div>
             </section>
 
-            <section id="reviews-container">
+            <section id="reviews-section">
+                <h2>Reviews</h2>
+                <div id="reviews-container">
                     {% if reviews|length == 0 %}
                     <p>No reviews yet!</p>
                     {% endif %}
@@ -123,7 +136,8 @@
                         </p>
                     </div>
                     {% endfor %}
-                </section>
+                </div>
+            </section>
             
             </div>
     
