@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="../static/styles/profile.css">
 </head>
 <body>
-    {% include 'headers/header-profile.html' %}
+    {% include 'headers/header-profile-search.html' %}
 
     <main id="profile-page">
         <section id="profile-panel">
@@ -38,7 +38,7 @@
                         <div id="stars">
                             {% for i in range(user.rating|round|int) %}★ {% endfor %}
                             {% for i in range((5 - user.rating)|round|int) %}☆ {% endfor %}</div>
-                        <p>Reviews/Ratings</p>
+                        <p>Reviews</p>
                     </button>
 
                     <button type="button" id="write-review-btn" onclick="openModal('write-review-modal')">

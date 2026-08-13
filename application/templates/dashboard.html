@@ -21,7 +21,7 @@
 
             <section id="profile-section" class="row">
                 <!-- user pfp -->
-                <img src="{{ user.profile_image_path or 'static/images/profile-placeholder.png' }}" id="user-profile-img" class="circle">
+                <img src="{{ user.profile_image_path or 'static/images/profile-placeholder.png' }}" id="user-profile-img" class="circle" onclick="window.location.href='profile.html'">
                 
                 <!-- user info-->
                 <div id="user-info" class="column">

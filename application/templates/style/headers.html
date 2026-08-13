@@ -40,4 +40,108 @@
         z-index: 1;
         left:0;
     }
+
+    /* profile dropdowns */
+    #profile-menu{
+        z-index: 15;
+        width: 15vw;
+        background-color: var(--secondary-3);
+        position: fixed;
+        right: 5rem;
+        top: calc(var(--header-height)*0.8);
+        justify-content: space-around;
+        border-radius: var(--corner);
+        border: var(--secondary-2) 2px solid;
+    }
+
+    #profile-button {
+        width: calc(var(--header-height) * 0.8);
+        height: calc(var(--header-height) * 0.8);
+        object-fit: cover;
+        border-radius: 999px;
+    }
+
+    .dropdown-item{
+        padding: 0.5rem;
+        padding-right: 6rem;
+    }
+
+    .dropdown-item:hover {
+        background-color: var(--secondary-2);
+    }
+
+    #top-dropdown {
+        padding-top: 0.5rem;
+        border-radius: var(--corner) var(--corner) 0 0;
+    }
+
+    #bottom-dropdown{
+        padding-bottom: 0.5rem;
+        border-radius: 0 0 var(--corner) var(--corner);
+    }
+
+
+/* search + categories */
+#search-section {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+#search-container {
+    width: 88%;
+    padding: 1.2rem 2rem 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#search-container{
+    /* font-size: 2.5rem;
+    font-weight: 800; */
+    color: black;
+}
+
+/* search bar */
+.search-bar {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.search-input-wrapper {
+    width: 52%;
+    min-width: 280px;
+    max-width: 700px;
+    border: 2px solid black;
+    border-radius: 999px;
+    background-color: white;
+    padding: 0.15rem 0.85rem;
+}
+
+.search-bar input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 1rem;
+    padding: 0.2rem 0;
+}
+
+.search-bar button {
+    margin-top: 0;
+    background-color: black;
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 0.35rem 1.2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
 </style>

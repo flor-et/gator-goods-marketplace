@@ -11,7 +11,7 @@
     <a class="dropdown-item" id="top-dropdown" href="dashboard.html">Dashboard</a>
     <a class="dropdown-item" href="inbox.html">Inbox</a>
     <a class="dropdown-item" href="settings.html">Settings</a>
-    <a class="dropdown-item" href="search.html">Search</a>
+    <a class="dropdown-item" href="profile.html">Profile</a>
     <a class="dropdown-item" id="bottom-dropdown" onclick="openModal('logout-modal')">Log Out</a>
 </section>
 
@@ -65,43 +65,3 @@
     </div>
   </div>
 </div>
-
-<style>
-    #profile-menu{
-        z-index: 15;
-        width: 15vw;
-        background-color: var(--secondary-3);
-        position: fixed;
-        right: 5rem;
-        top: calc(var(--header-height)*0.8);
-        justify-content: space-around;
-        border-radius: var(--corner);
-        border: var(--secondary-2) 2px solid;
-    }
-
-    #profile-button {
-        width: calc(var(--header-height) * 0.8);
-        height: calc(var(--header-height) * 0.8);
-        object-fit: cover;
-        border-radius: 999px;
-    }
-
-    .dropdown-item{
-        padding: 0.5rem;
-        padding-right: 6rem;
-    }
-
-    .dropdown-item:hover {
-        background-color: var(--secondary-2);
-    }
-
-    #top-dropdown {
-        padding-top: 0.5rem;
-        border-radius: var(--corner) var(--corner) 0 0;
-    }
-
-    #bottom-dropdown{
-        padding-bottom: 0.5rem;
-        border-radius: 0 0 var(--corner) var(--corner);
-    }
-</style>
