@@ -17,102 +17,11 @@
         {% include 'headers/header.html' %}
 
         <main id="auth-page-layout">
-
-            <section class="listing-showcase-column left-showcase">
-                <div class="showcase-track scroll-down">
-                    {% for listing in left_featured_listings %}
-                        <a href="search.html" class="showcase-card" title="{{ listing.title }}">
-                            <div class="showcase-image">
-                                {% if listing.top_image_path %}
-                                    <img src="{{ listing.top_image_path }}" alt="{{ listing.title }}">
-                                {% endif %}
-                            </div>
-                        </a>
-                    {% endfor %}
-
-                    {% for listing in left_featured_listings %}
-                        <a href="search.html" class="showcase-card" title="{{ listing.title }}">
-                            <div class="showcase-image">
-                                {% if listing.top_image_path %}
-                                    <img src="{{ listing.top_image_path }}" alt="{{ listing.title }}">
-                                {% endif %}
-                            </div>
-                        </a>
-                    {% endfor %}
-
-                    {% for listing in left_featured_listings %}
-                        <a href="search.html" class="showcase-card" title="{{ listing.title }}">
-                            <div class="showcase-image">
-                                {% if listing.top_image_path %}
-                                    <img src="{{ listing.top_image_path }}" alt="{{ listing.title }}">
-                                {% endif %}
-                            </div>
-                        </a>
-                    {% endfor %}
-                </div>
-            </section>
-
             <section id="auth-center-column">
                 {% include 'partials/login-form.html' %}
             </section>
-
-            <section class="listing-showcase-column right-showcase">
-                <div class="showcase-track scroll-up">
-                    {% for listing in right_featured_listings %}
-                        <a href="search.html" class="showcase-card" title="{{ listing.title }}">
-                            <div class="showcase-image">
-                                {% if listing.top_image_path %}
-                                    <img src="{{ listing.top_image_path }}" alt="{{ listing.title }}">
-                                {% endif %}
-                            </div>
-                        </a>
-                    {% endfor %}
-
-                    {% for listing in right_featured_listings %}
-                        <a href="search.html" class="showcase-card" title="{{ listing.title }}">
-                            <div class="showcase-image">
-                                {% if listing.top_image_path %}
-                                    <img src="{{ listing.top_image_path }}" alt="{{ listing.title }}">
-                                {% endif %}
-                            </div>
-                        </a>
-                    {% endfor %}
-
-                    {% for listing in right_featured_listings %}
-                        <a href="search.html" class="showcase-card" title="{{ listing.title }}">
-                            <div class="showcase-image">
-                                {% if listing.top_image_path %}
-                                    <img src="{{ listing.top_image_path }}" alt="{{ listing.title }}">
-                                {% endif %}
-                            </div>
-                        </a>
-                    {% endfor %}
-                </div>
-            </section>
-
         </main>
 
         {% include 'partials/footer-meet-the-team.html' %}
-
-        <script>
-            document.querySelectorAll(".auth-form").forEach(function (form) {
-                form.addEventListener("submit", function (event) {
-                    let inputs = form.querySelectorAll("input[required]");
-                    let formIsValid = true;
-
-                    inputs.forEach(function (input) {
-                        input.classList.add("touched");
-
-                        if (!input.checkValidity()) {
-                            formIsValid = false;
-                        }
-                    });
-
-                    if (!formIsValid) {
-                        event.preventDefault();
-                    }
-                });
-            });
-        </script>
     </body>
 </html>

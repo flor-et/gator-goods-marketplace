@@ -38,7 +38,7 @@
                         <div id="stars">
                             {% for i in range(user.rating|round|int) %}★ {% endfor %}
                             {% for i in range((5 - user.rating)|round|int) %}☆ {% endfor %}</div>
-                        <p>Reviews</p>
+                        <p>Review</p>
                     </button>
 
                     <button type="button" id="write-review-btn" onclick="openModal('write-review-modal')">
