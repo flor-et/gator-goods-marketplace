@@ -16,7 +16,24 @@
     top: var(--header-height);
     height: calc(100vh - var(--header-height));
     align-self: flex-start;
-    z-index: 7;
+    z-index: 0;
+}
+
+.search-top-row, .search-bottom-row {
+    position: fixed;
+    right: 0;
+    width: 78.2vw;
+    margin-top: -73px;
+}
+
+.search-top-row {
+    background: var(--gray-3);
+    padding-top: 70px;
+}
+.search-bottom-row{
+    margin-top: 3rem;
+    padding: 10px;
+    background: linear-gradient(var(--gray-3) 70%, rgba(0,0,0,0));
 }
 
 .filters-title {
@@ -86,18 +103,19 @@
 #search-container {
     flex: 1;
     padding: 35px 45px;
-    background-color: #dddddd;
+    background-color: var(--gray-3);
 }
 
 #search-container > .search-controls {
     margin-bottom: 40px;
-    width: 100%;
-
     position: sticky;
     top: var(--header-height);
-    z-index: 5;
-    background: linear-gradient(#dddddd 75%, rgba(0,0,0,0));
-    padding: 20px 0;
+
+}
+
+.search-controls {
+    padding-top: 2rem;
+    z-index: 1;
 }
 
 .search-top-row {
@@ -146,9 +164,11 @@
 
 #search-results {
     display: grid;
-    grid-template-columns: repeat(3, 220px);
+    grid-template-columns: repeat(4, 220px);
     gap: 40px 70px;
     justify-content: center;
+    margin-left: 250px;
+    margin-top: 100px;
 }
 
 .listing-card {
@@ -268,7 +288,6 @@
 }
 
 /* VIEW LISTING POPUP */
-
 .modal-overlay {
     display: none;
     position: fixed;
@@ -411,17 +430,6 @@
     gap: 2rem;
 }
 
-/* .message-seller-btn {
-    border: 4px solid var(--gray-1);
-    border-radius: 999px;
-    background-color: white;
-    padding: 0.75rem 2rem;
-    font-size: 1.1rem;
-    font-weight: 800;
-    text-decoration: underline;
-    cursor: pointer;
-} */
-
 .quick-message-box {
     display: flex;
     gap: 10px;
@@ -538,3 +546,4 @@
 .bookmark-btn::before {
     content: "♡";
 }
+

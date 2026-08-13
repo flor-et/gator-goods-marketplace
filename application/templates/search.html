@@ -96,7 +96,7 @@
                     <button type="submit" class="search-button">Search</button>
                 </div>
 
-                <div style="text-align:center;">
+                <div class="search-bottom-row" style="text-align:center;">
                     <p>{{ result_count }} listing(s) found.</p>
                 </div>
             </div>
@@ -133,6 +133,8 @@
                     </div>
                 {% endfor %}
             </div>
+
+
             <script>
                 $(document).ready(function() {
                     $(".pill-radio").on("click", function(e) {
