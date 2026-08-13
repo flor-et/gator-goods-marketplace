@@ -8,14 +8,13 @@
     left: 0;
     right: 0;
     margin: auto;
-    margin-bottom: 7rem;
+    margin-bottom: 3rem;
 }
 
 /* intro text */
 #intro-text {
     max-width: 470px;
     border-radius: 28px;
-    padding: 2.25rem 2.4rem;
 }
 
 #intro-text h1 {
@@ -29,7 +28,7 @@
     opacity: 0.5;
 }
 
-/* search + categories */
+/* search*/
 #search-section {
     width: 100%;
     display: flex;
@@ -38,11 +37,13 @@
 
 #search-container {
     width: 100%;
-    padding: 1rem 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     margin-bottom: 7rem;
+    left: 0;
+    right: 0;
+    margin:auto;
 }
 
 #search-container h1 {
@@ -52,12 +53,12 @@
     margin-bottom: 1rem;
 }
 
-/* search bar */
 .search-bar {
     width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
+    margin-bottom: 1rem;
 }
 
 .search-input-wrapper {
@@ -85,8 +86,38 @@
     color: white;
     border: none;
     border-radius: 999px;
-    padding: 0.42rem 1.4rem;
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
+}
+
+/* search suggestions */
+#suggestion-container {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 1rem;
+
+    margin-bottom: 5rem;
+}
+
+.search-suggestion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--primary-2);
+    padding: 1rem;
+    border-radius: var(--corner);
+}
+
+.search-suggestion:hover {
+    opacity: 0.75;
+}
+
+.suggested-img {
+    width: 10vw;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    margin-bottom: 0.5rem;
+    border-radius: var(--corner);
 }
