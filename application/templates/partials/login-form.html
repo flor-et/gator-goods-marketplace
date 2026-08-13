@@ -1,26 +1,16 @@
 <div id="home-auth-card" class="column">
-    <!-- left eye -->
+    <!-- eyes live on the outer wrapper, unaffected by clipping -->
     <div class="home-gator-eye home-login-eye">
-        <button
-            id="show-login-form"
-            class="home-gator-eye-button"
-        >
-            Log In
-        </button>
+        <button id="show-login-form" class="home-gator-eye-button">Log In</button>
     </div>
-
-    <!-- right eye -->
     <div class="home-gator-eye home-signup-eye">
-        <button
-            id="show-signup-form"
-            class="home-gator-eye-button"
-        >
-            Sign Up
-        </button>
+        <button id="show-signup-form" class="home-gator-eye-button">Sign Up</button>
     </div>
 
-    <!-- form container -->
-    <div id="form-container"></div>
+    <!-- the actual hexagon shape, clipped separately -->
+    <div class="home-card-shape">
+        <div id="form-container"></div>
+    </div>
 
     <!-- swap between login and signup forms -->
     <script>
@@ -121,34 +111,40 @@
     </script>
 
     <style>
-        /* scaled down gator auth form for home page */
+        .home-card-shape {
+            position: absolute;
+            inset: 0;
+            padding: 105px 30px 62px 30px;
+            background-color: var(--terciary-1);
+            box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.16);
+            border-radius: 32px; /* fallback for browsers without clip-path support */
+            clip-path: path('M80,0 L280,0 Q300,0 305.88,19.12 L354.12,175.88 Q360,195 351.62,213.16 L278.38,371.84 Q270,390 250,390 L110,390 Q90,390 81.62,371.84 L8.38,213.16 Q0,195 5.88,175.88 L54.12,19.12 Q60,0 80,0 Z');    
+        }
+       
         #home-auth-card {
             width: 360px;
             height: 390px;
-            border-radius: 32px;
             position: relative;
-            padding: 105px 30px 62px 30px;
-            box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.16);
-            background-color: var(--terciary-1);
-        }
+            /* no background, no clip-path, no shadow here anymore */
+            }
 
         /* gator eye tabs */
         .home-gator-eye {
             position: absolute;
-            top: -42px;
             width: 120px;
-            height: 80px;
+            height: 120px;
+            margin-top: -30px;
             background-color: var(--terciary-1);
-            border-radius: 40px 40px 0 0;
+            border-radius: 40px 40px 15px 15px;
             display: flex;
             align-items: flex-start;
             justify-content: center;
-            padding-top: 15px;
+            padding-top: 10px;
             z-index: 5;
         }
 
         #home-auth-card {
-            margin-top: 5rem;
+            margin-top: 3.5rem;
         }
 
         .home-login-eye {
@@ -181,10 +177,6 @@
             background-color: rgb(184, 177, 100);
         }
 
-        .home-gator-eye-button.active-tab {
-            box-shadow: 0 0 0 3px #6d038738;
-        }
-
         /* form */
         .home-auth-form {
             width: 100%;
@@ -204,9 +196,9 @@
         }
 
         .home-auth-form input {
-            width: 100%;
+            width: 85%;
             height: 35px;
-            border: 2px solid #232C24;
+            border: 0;
             border-radius: 999px;
             background-color: #fbfac3;
             padding: 0 16px;
@@ -222,8 +214,7 @@
         }
 
         .home-auth-form input:focus {
-            border-color: var(--primary-1);
-            box-shadow: 0 0 0 3px #6d038738;
+            border-color: 0;
         }
 
         #home-forgot-password-link {
